@@ -1,0 +1,13 @@
+.modal-title{
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-label{
+    font-size: 16px;
+    font-weight: 500;
+}

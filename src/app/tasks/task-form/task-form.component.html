@@ -1,0 +1,134 @@
+<div class="modal-backdrop fade show"></div>
+
+<div class="modal d-block" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+<!-- header............ -->
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ task ? 'Edit Task' : 'New Task' }}
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          (click)="close.emit()">
+        </button>
+      </div>
+
+
+      <!-- body.......... -->
+<div class="modal-body">
+  <form [formGroup]="Taskform">
+
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <label class="form-label">Assigned To  <span class="text-danger">*</span> </label>
+
+         <select
+          class="form-select"
+          formControlName="assignedTo">
+          <option value="" >Select User</option>
+          <option value="User 1">User 1</option>
+          <option value="User 2">User 2</option>
+          <option value="User 3" >User 3</option>
+             <option value="User 4">User 4</option>
+            <option value="User 5">User5</option>
+             <option value="User 6">User 6</option>
+              <option value="User 7">User 7</option>
+        </select>
+  
+        <small class="text-danger "
+          *ngIf="Taskform.get('assignedTo')?.touched && Taskform.get('assignedTo')?.invalid">
+          Assigned To is required
+        </small>
+      </div>
+
+      <div class="col-md-6 mb-2">
+        <label class="form-label">Status <span class="text-danger">*</span></label>
+        <select
+          class="form-select"
+          formControlName="status">
+          <option value="">Select Status</option>
+          <option value="Not Started">Not Started</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+
+        <small class="text-danger"
+          *ngIf="Taskform.get('status')?.touched && Taskform.get('status')?.invalid">
+          Status is required
+        </small>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <label class="form-label">Due Date <span class="text-danger">*</span></label>
+        <input
+          type="date"
+          class="form-control"
+          formControlName="dueDate" />
+
+        <small class="text-danger"
+          *ngIf="Taskform.get('dueDate')?.touched && Taskform.get('dueDate')?.invalid">
+          Due Date is required
+        </small>
+      </div>
+
+      <div class="col-md-6 mb-2">
+        <label class="form-label">Priority <span class="text-danger">*</span></label>
+        <select
+          class="form-select"
+          formControlName="priority">
+          <option value="">Select Priority</option>
+          <option value="Low" >Low</option>
+          <option value="Normal">Normal</option>
+          <option value="High">High</option>
+        </select>
+
+        <small class="text-danger"
+          *ngIf="Taskform.get('priority')?.touched && Taskform.get('priority')?.invalid">
+          Priority is required
+        </small>
+      </div>
+    </div>
+
+    <div class="mb-2">
+      <label class="form-label">Description </label>
+      <textarea
+        rows="3"
+        class="form-control"
+        formControlName="description">
+      </textarea>
+
+      <small class="text-danger"
+        *ngIf="Taskform.get('description')?.touched && Taskform.get('description')?.invalid">
+        Description is required
+      </small>
+    </div>
+
+  </form>
+</div>
+
+
+<!-- buttons......... -->
+   <div class="modal-footer">
+  <button
+    type="button"
+    class="btn btn-secondary"
+    (click)="close.emit()">
+    Cancel
+  </button>
+
+  <button
+    type="button"
+    class="btn btn-success"
+    (click)="save()">
+    {{ task ? 'Update' : 'Save' }}
+  </button>
+</div>
+
+
+    </div>
+  </div>
+</div>

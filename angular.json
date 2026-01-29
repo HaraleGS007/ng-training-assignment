@@ -27,9 +27,13 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+               "node_modules/bootstrap/dist/css/bootstrap.min.css",
+           "node_modules/@salesforce-ux/design-system/assets/styles/salesforce-lightning-design-system.css",
+            "src/styles.css"
             ],
-            "scripts": []
+            "scripts": [
+               "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
+            ]
           },
           "configurations": {
             "production": {
@@ -92,5 +96,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "a5631aae-5da4-48c7-ad4b-8f10130ba329"
   }
 }
