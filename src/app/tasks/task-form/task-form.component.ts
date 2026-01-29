@@ -22,8 +22,8 @@ constructor(
 ) {
    this.Taskform = this.fb.group({
     assignedTo: ['', Validators.required],
+    dueDate:['', Validators.required],
     status: ['', Validators.required],
-    dueDate: ['', Validators.required],
     priority: ['', Validators.required],
     description: ['']
   });
